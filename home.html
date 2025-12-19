@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>DuoPython — Изучи Python играя</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="home">
+
+<header class="home-header">
+  <div class="logo" >🧩 GamePython</div>
+</header>
+
+<section class="hero">
+  <h1>Изучи Python<br><span>в игровом формате</span></h1>
+  <p>
+    Интерактивный курс для начинающих.<br>
+    Теория, практика, задания и настоящий Python прямо в браузере.
+  </p>
+
+  <div class="actions">
+    <button id="start-btn">🚀 Начать обучение</button>
+    <button id="continue-btn" class="secondary">▶ Продолжить</button>
+    <button onclick="location.href='theory.html'">📘 Справочник</button>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feature">
+    <h3>🎮 Игровая механика</h3>
+    <p>Жизни, очки, уровни и прогресс как в игре.</p>
+  </div>
+  <div class="feature">
+    <h3>🧠 Понятная теория</h3>
+    <p>Подробные объяснения без сложных слов.</p>
+  </div>
+  <div class="feature">
+    <h3>🐍 Настоящий Python</h3>
+    <p>Работаешь с Python через Pyodide прямо в браузере.</p>
+  </div>
+</section>
+
+<footer class="home-footer">
+  <p>© 2025 GamePython • Учись с удовольствием</p>
+</footer>
+
+<script>
+  const STORAGE = "duopython_full_v4";
+
+  document.getElementById("start-btn").onclick = () => {
+    localStorage.removeItem(STORAGE);
+    window.location.href = "index.html";
+  };
+
+  document.getElementById("continue-btn").onclick = () => {
+    window.location.href = "index.html";
+  };
+
+  if (!localStorage.getItem(STORAGE)) {
+    document.getElementById("continue-btn").style.display = "none";
+  }
+</script>
+
+</body>
+</html>

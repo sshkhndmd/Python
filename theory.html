@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>DuoPython — Подробная теория Python</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="theory-page">
+
+    <header class="theory-header">
+        <div class="logo">🧩 GamePython — Справочник</div>
+        <nav>
+            <a href="home.html">🏠 Главная</a>
+            <a href="index.html">🎮 Курс</a>
+        </nav>
+    </header>
+
+    <div class="theory-layout">
+
+        <aside class="theory-nav">
+            <h3>Оглавление</h3>
+            <ul>
+                <li><a href="#intro">1. Что такое Python</a></li>
+                <li><a href="#print">2. Вывод данных (print)</a></li>
+                <li><a href="#input">3. Ввод данных (input)</a></li>
+                <li><a href="#variables">4. Переменные и базовые типы данных</a></li>
+                <li><a href="#types">5. Арифметические операции и операторы сравнения</a></li>
+                <li><a href="#operators">6. Логические операторы (and, or, not)</a></li>
+                <li><a href="#conditions">7. Работа с числами (целые, вещественные, округление)</a></li>
+                <li><a href="#loops">8. Работа со строками (конкатенация, индексация, методы)</a></li>
+                <li><a href="#functions">9. Условные конструкции (if, elif, else)</a></li>
+                <li><a href="#errors">10. Циклы (for, while)</a></li>
+            </ul>
+        </aside>
+
+        <main class="theory-content">
+
+            <section id="intro">
+                <h2 style="color: #7dd3fc; margin-bottom: 1.5rem; font-size: 28px;">1. Что такое Python</h2>
+
+                <div class="theory" style="margin-bottom: 25px; border: 1px solid #1e293b;">
+                    <h3 style="color: #7dd3fc; margin-top: 0;">Основная концепция</h3>
+                    <p>
+                        <strong style="color: #38bdf8;">Python</strong> — это современный высокоуровневый язык
+                        программирования общего назначения,
+                        который сочетает в себе мощность и простоту. Его главная философия выражена в документе
+                        "The Zen of Python" (Дзен Python), который можно увидеть, выполнив команду
+                        <code style="background: #1e293b; padding: 2px 6px; border-radius: 4px;">import this</code> в
+                        интерпретаторе Python.
+                    </p>
+
+                    <div
+                        style="background: #020617; border: 1px solid #1e293b; padding: 15px; border-radius: 8px; margin: 15px 0; overflow-x: auto;">
+                        <pre style="margin: 0; color: #e5e7eb; font-family: 'Courier New', monospace;">
+>>> import this
+The Zen of Python, by Tim Peters
+
+Beautiful is better than ugly.
+Explicit is better than implicit.
+Simple is better than complex.
+Complex is better than complicated.
+Flat is better than nested.
+Sparse is better than dense.
+Readability counts.
+...</pre>
+                    </div>
+                </div>
+
+                <div class="theory" style="margin-bottom: 25px; border: 1px solid #1e293b;">
+                    <h3 style="color: #7dd3fc; margin-top: 0;">История создания</h3>
+                    <p>
+                        Язык был создан <strong style="color: #38bdf8;">Гвидо ван Россумом</strong> в конце 1980-х годов
+                        в Нидерландах.
+                        Работа над ним началась в декабре 1989 года как хобби-проект во время рождественских каникул.
+                    </p>
+
+                    <div style="background: #1e293b; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                        <ul style="margin: 0; padding-left: 20px; color: #e5e7eb;">
+                            <li style="margin-bottom: 8px;"><strong>1991 год</strong> — первый публичный выпуск (версия
+                                0.9.0)</li>
+                            <li style="margin-bottom: 8px;"><strong>2000 год</strong> — выпуск Python 2.0</li>
+                            <li style="margin-bottom: 8px;"><strong>2008 год</strong> — выпуск Python 3.0 (значительные
+                                изменения, несовместимые с Python 2)</li>
+                            <li><strong>2020 год</strong> — окончание поддержки Python 2</li>
+                        </ul>
+                    </div>
+
+                    <div
+                        style="background: #0f172a; border-left: 4px solid #38bdf8; padding: 12px 15px; margin: 15px 0; border-radius: 4px;">
+                        <p style="margin: 0; color: #e5e7eb;"><strong>Интересный факт:</strong> Название "Python" не
+                            имеет отношения к змее.
+                            Гвидо был поклонником британского комедийного шоу "Monty Python's Flying Circus",
+                            и название языка — дань уважения этой комедийной группе.</p>
+                    </div>
+                </div>
+
+                <div class="theory" style="margin-bottom: 25px; border: 1px solid #1e293b;">
+                    <h3 style="color: #7dd3fc; margin-top: 0;">Ключевые особенности Python</h3>
+
+                    <div
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; margin: 20px 0;">
+                        <div style="background: #020617; padding: 18px; border-radius: 8px; border: 1px solid #1e293b;">
+                            <h4 style="color: #38bdf8; margin-top: 0; margin-bottom: 10px;">Интерпретируемый язык</h4>
+                            <p style="margin: 0; color: #e5e7eb;">Код выполняется построчно через интерпретатор, что
+                                позволяет быстро тестировать и отлаживать программы.</p>
+                        </div>
+
+                        <div style="background: #020617; padding: 18px; border-radius: 8px; border: 1px solid #1e293b;">
+                            <h4 style="color: #38bdf8; margin-top: 0; margin-bottom: 10px;">Динамическая типизация</h4>
+                            <p style="margin: 0; color: #e5e7eb;">Типы переменных определяются автоматически во время
+                                выполнения программы.</p>
+                            <div
+                                style="background: #0f172a; padding: 10px; border-radius: 6px; margin-top: 10px; border: 1px solid #1e293b;">
+                                <code style="color: #7dd3fc; font-family: 'Courier New', monospace; font-size: 14px;">
+x = 10      # x становится int<br>
+x = "текст"  # теперь x стал str
+                    </code>
+                            </div>
+                        </div>
+
+                        <div style="background: #020617; padding: 18px; border-radius: 8px; border: 1px solid #1e293b;">
+                            <h4 style="color: #38bdf8; margin-top: 0; margin-bottom: 10px;">Кроссплатформенность</h4>
+                            <p style="margin: 0; color: #e5e7eb;">Python работает на Windows, macOS, Linux, Raspberry Pi
+                                и многих других платформах.</p>
+                        </div>
+
+                        <div style="background: #020617; padding: 18px; border-radius: 8px; border: 1px solid #1e293b;">
+                            <h4 style="color: #38bdf8; margin-top: 0; margin-bottom: 10px;">Большая стандартная
+                                библиотека</h4>
+                            <p style="margin: 0; color: #e5e7eb;">"Batteries included" — включает модули для работы с
+                                файлами, сетями, базами данных и многое другое.</p>
+                        </div>
+
+                        <div style="background: #020617; padding: 18px; border-radius: 8px; border: 1px solid #1e293b;">
+                            <h4 style="color: #38bdf8; margin-top: 0; margin-bottom: 10px;">Объектно-ориентированный
+                            </h4>
+                            <p style="margin: 0; color: #e5e7eb;">Полностью поддерживает ООП, но позволяет писать и
+                                процедурный, и функциональный код.</p>
+                        </div>
+
+                        <div style="background: #020617; padding: 18px; border-radius: 8px; border: 1px solid #1e293b;">
+                            <h4 style="color: #38bdf8; margin-top: 0; margin-bottom: 10px;">Открытый исходный код</h4>
+                            <p style="margin: 0; color: #e5e7eb;">Бесплатный для использования и распространения, с
+                                активным сообществом разработчиков.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theory" style="margin-bottom: 25px; border: 1px solid #1e293b;">
+                    <h3 style="color: #7dd3fc; margin-top: 0;">Где используется Python</h3>
+
+                    <div
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin: 20px 0;">
+                        <div style="background: #020617; padding: 18px; border-radius: 8px; border: 1px solid #1e293b;">
+                            <h4
+                                style="color: #38bdf8; margin-top: 0; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                                🔬 Наука и анализ данных</h4>
+                            <ul style="margin: 0; padding-left: 20px; color: #e5e7eb;">
+                                <li style="margin-bottom: 6px;"><strong>NumPy</strong> — работа с многомерными массивами
+                                </li>
+                                <li style="margin-bottom: 6px;"><strong>Pandas</strong> — анализ и обработка табличных
+                                    данных</li>
+                                <li style="margin-bottom: 6px;"><strong>Matplotlib, Seaborn</strong> — визуализация
+                                    данных</li>
+                                <li><strong>Scikit-learn</strong> — машинное обучение</li>
+                            </ul>
+                        </div>
+
+                        <div style="background: #020617; padding: 18px; border-radius: 8px; border: 1px solid #1e293b;">
+                            <h4
+                                style="color: #38bdf8; margin-top: 0; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                                🌐 Веб-разработка</h4>
+                            <ul style="margin: 0; padding-left: 20px; color: #e5e7eb;">
+                                <li style="margin-bottom: 6px;"><strong>Django</strong> — полнофункциональный фреймворк
+                                </li>
+                                <li style="margin-bottom: 6px;"><strong>Flask</strong> — микрофреймворк</li>
+                                <li><strong>FastAPI</strong> — современный фреймворк для API</li>
+                            </ul>
+                        </div>
+
+                        <div style="background: #020617; padding: 18px; border-radius: 8px; border: 1px solid #1e293b;">
+                            <h4
+                                style="color: #38bdf8; margin-top: 0; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                                🤖 Искусственный интеллект</h4>
+                            <ul style="margin: 0; padding-left: 20px; color: #e5e7eb;">
+                                <li style="margin-bottom: 6px;"><strong>TensorFlow, PyTorch</strong> — глубокое обучение
+                                </li>
+                                <li style="margin-bottom: 6px;"><strong>OpenAI API</strong> — работа с GPT моделями</li>
+                                <li><strong>NLTK, spaCy</strong> — обработка естественного языка</li>
+                            </ul>
+                        </div>
+
+                        <div style="background: #020617; padding: 18px; border-radius: 8px; border: 1px solid #1e293b;">
+                            <h4
+                                style="color: #38bdf8; margin-top: 0; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                                ⚙️ Автоматизация</h4>
+                            <ul style="margin: 0; padding-left: 20px; color: #e5e7eb;">
+                                <li style="margin-bottom: 6px;">Скрипты для автоматизации задач</li>
+                                <li style="margin-bottom: 6px;"><strong>Ansible</strong> — автоматизация инфраструктуры
+                                </li>
+                                <li><strong>Docker</strong> — создание контейнеров</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theory" style="margin-bottom: 25px; border: 1px solid #1e293b;">
+                    <h3 style="color: #7dd3fc; margin-top: 0;">Почему Python — отличный первый язык</h3>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin: 20px 0;">
+                        <div>
+                            <h4 style="color: #38bdf8; margin-top: 0; margin-bottom: 15px;">Преимущества для новичков:
+                            </h4>
+                            <ul style="margin: 0; padding-left: 20px; color: #e5e7eb;">
+                                <li style="margin-bottom: 10px;"><strong>Читаемый синтаксис</strong> — код похож на
+                                    обычный английский</li>
+                                <li style="margin-bottom: 10px;"><strong>Минимум "магических символов"</strong> — нет
+                                    фигурных скобок {} и точек с запятой ;</li>
+                                <li style="margin-bottom: 10px;"><strong>Отступы как часть синтаксиса</strong> — код
+                                    всегда выглядит аккуратно</li>
+                                <li style="margin-bottom: 10px;"><strong>Быстрый старт</strong> — можно писать полезные
+                                    программы с первого дня</li>
+                                <li style="margin-bottom: 10px;"><strong>Огромное сообщество</strong> — ответы на любые
+                                    вопросы</li>
+                                <li><strong>Много обучающих материалов</strong> — курсы, книги, видеоуроки</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 style="color: #38bdf8; margin-top: 0; margin-bottom: 15px;">Пример простоты Python:</h4>
+                            <div
+                                style="background: #020617; border: 1px solid #1e293b; padding: 15px; border-radius: 8px; overflow-x: auto;">
+                                <pre
+                                    style="margin: 0; color: #e5e7eb; font-family: 'Courier New', monospace; font-size: 14px;">
+# Вывод приветствия
+print("Привет, мир!")
+
+# Цикл for
+for i in range(5):
+    print(f"Шаг {i}")
+
+# Условный оператор
+age = 18
+if age >= 18:
+    print("Совершеннолетний")
+else:
+    print("Несовершеннолетний")
+
+# Функция
+def приветствие(имя):
+    return f"Привет, {имя}!"
+
+print(приветствие("Анна"))</pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theory"
+                    style="margin-bottom: 25px; border: 1px solid #1e293b; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);">
+                    <h3 style="color: #7dd3fc; margin-top: 0;">Python в цифрах</h3>
+                    <div
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; text-align: center; margin: 20px 0;">
+                        <div
+                            style="background: rgba(255, 255, 255, 0.05); padding: 20px; border-radius: 8px; border: 1px solid #334155;">
+                            <div style="font-size: 32px; font-weight: bold; color: #38bdf8; margin-bottom: 8px;">#1
+                            </div>
+                            <div style="font-size: 14px; color: #cbd5e1;">Самый популярный язык в рейтинге TIOBE</div>
+                        </div>
+
+                        <div
+                            style="background: rgba(255, 255, 255, 0.05); padding: 20px; border-radius: 8px; border: 1px solid #334155;">
+                            <div style="font-size: 32px; font-weight: bold; color: #38bdf8; margin-bottom: 8px;">37%
+                            </div>
+                            <div style="font-size: 14px; color: #cbd5e1;">Разработчиков используют Python</div>
+                        </div>
+
+                        <div
+                            style="background: rgba(255, 255, 255, 0.05); padding: 20px; border-radius: 8px; border: 1px solid #334155;">
+                            <div style="font-size: 32px; font-weight: bold; color: #38bdf8; margin-bottom: 8px;">200K+
+                            </div>
+                            <div style="font-size: 14px; color: #cbd5e1;">Библиотек в PyPI</div>
+                        </div>
+
+                        <div
+                            style="background: rgba(255, 255, 255, 0.05); padding: 20px; border-radius: 8px; border: 1px solid #334155;">
+                            <div style="font-size: 32px; font-weight: bold; color: #38bdf8; margin-bottom: 8px;">1991
+                            </div>
+                            <div style="font-size: 14px; color: #cbd5e1;">Год создания языка</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="theory"
+                    style="margin-bottom: 25px; border: 1px solid #38bdf8; background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%);">
+                    <h4 style="color: white; margin-top: 0; font-size: 20px;">📚 Идеальный первый язык</h4>
+                    <p style="color: white; margin-bottom: 15px;">
+                        Python учит <strong>алгоритмическому мышлению</strong> и <strong>логике
+                            программирования</strong>,
+                        а не заставляет бороться со сложным синтаксисом. Вы сосредотачиваетесь на решении проблем,
+                        а не на запоминании специальных символов и конструкций.
+                    </p>
+                    <p style="color: white; margin: 0;">
+                        Многие ведущие университеты мира (MIT, Stanford, Harvard) используют Python
+                        в качестве первого языка программирования для студентов.
+                    </p>
+                </div>
+
+                <div
+                    style="background: #0f172a; padding: 20px; border-radius: 8px; border: 1px solid #1e293b; margin-top: 20px;">
+                    <h4 style="color: #38bdf8; margin-top: 0;">Что дальше?</h4>
+                    <p style="color: #e5e7eb; margin-bottom: 15px;">После освоения основ Python вы сможете:</p>
+                    <ol style="margin: 0; padding-left: 20px; color: #e5e7eb;">
+                        <li style="margin-bottom: 8px;">Легко перейти к другим языкам программирования</li>
+                        <li style="margin-bottom: 8px;">Выбрать специализацию (веб, данные, AI, автоматизация)</li>
+                        <li style="margin-bottom: 8px;">Создавать реальные проекты для портфолио</li>
+                        <li>Участвовать в open-source проектах</li>
+                    </ol>
+                </div>
+            </section>
+
+            <section id="print">
+                <h2>2. Вывод данных: функция print()</h2>
+
+                <p>
+                    Функция <code>print()</code> используется для вывода информации на экран.
+                    Это первое, с чем сталкивается любой новичок.
+                </p>
+
+                <pre>print("Hello, world!")</pre>
+
+                <p>
+                    Внутри <code>print()</code> можно передавать:
+                </p>
+                <ul>
+                    <li>строки</li>
+                    <li>числа</li>
+                    <li>переменные</li>
+                    <li>выражения</li>
+                </ul>
+
+                <pre>
+print(5)
+print(2 + 3)
+name = "Alex"
+print(name)
+</pre>
+
+                <p>
+                    Можно выводить сразу несколько значений:
+                </p>
+
+                <pre>print("Привет", name)</pre>
+
+                <div class="theory">
+                    <b>Запомни:</b> <code>print()</code> не возвращает значение,
+                    он только <b>показывает результат пользователю</b>.
+                </div>
+
+
+            </section>
+
+            <section id="input">
+                <h2>3. Ввод данных: функция input()</h2>
+
+                <p>
+                    Функция <code>input()</code> позволяет получить данные от пользователя.
+                    Программа «останавливается» и ждёт, пока пользователь введёт значение.
+                </p>
+
+                <pre>
+name = input("Введите имя: ")
+print(name)
+</pre>
+
+                <p>
+                    <b>Очень важно:</b> <code>input()</code> <u>ВСЕГДА</u> возвращает строку (<code>str</code>),
+                    даже если пользователь ввёл число.
+                </p>
+
+                <pre>
+age = input("Возраст: ")
+print(type(age))  # str
+</pre>
+
+                <p>
+                    Чтобы работать с числами, нужно преобразование типов:
+                </p>
+
+                <pre>
+age = int(input("Возраст: "))
+print(age + 1)
+</pre>
+
+                <div class="theory">
+                    <b>Типичная ошибка новичков:</b> складывать строку и число без преобразования.
+                </div>
+            </section>
+
+            <section id="variables">
+                <h2>4. Переменные и базовые типы данных</h2>
+
+                <p>
+                    Переменная — это имя, которое ссылается на значение в памяти компьютера.
+                </p>
+
+                <pre>
+x = 10
+name = "Python"
+  </pre>
+
+                <p>
+                    Знак <code>=</code> — это <b>присваивание</b>, а не сравнение.
+                    Слева — имя, справа — значение.
+                </p>
+
+                <p>Правила именования:</p>
+                <ul>
+                    <li>не начинать с цифры</li>
+                    <li>использовать латиницу</li>
+                    <li>использовать <code>snake_case</code></li>
+                </ul>
+
+                <pre>
+user_age = 18
+total_score = 100
+  </pre>
+
+                <p>Пример использования переменных с разными типами данных:</p>
+                <pre>
+# Переменные с разными типами данных
+age = 25  # целое число
+height = 1.75  # число с плавающей точкой
+greeting = "Hello, world!"  # строка
+is_adult = True  # логическое значение
+
+# Вывод значений переменных
+print(age)  # Выведет: 25
+print(height)  # Выведет: 1.75
+print(greeting)  # Выведет: Hello, world!
+print(is_adult)  # Выведет: True
+  </pre>
+            </section>
+
+
+            <section id="types">
+                <h2>5. Арифметические операции и операторы сравнения</h2>
+
+                <p>
+                    В Python существует множество операторов для выполнения арифметических операций и сравнений между
+                    значениями.
+                </p>
+
+                <h3>Арифметические операции:</h3>
+                <p>Основные операторы для работы с числами:</p>
+                <ul>
+                    <li><code>+</code> — сложение</li>
+                    <li><code>-</code> — вычитание</li>
+                    <li><code>*</code> — умножение</li>
+                    <li><code>/</code> — деление (результат всегда с плавающей точкой)</li>
+                    <li><code>//</code> — целочисленное деление (округление вниз)</li>
+                    <li><code>%</code> — остаток от деления</li>
+                    <li><code>**</code> — возведение в степень</li>
+                </ul>
+
+                <p>Пример арифметических операций:</p>
+                <pre>
+x = 10
+y = 3
+
+sum_result = x + y  # сложение
+difference = x - y  # вычитание
+product = x * y  # умножение
+quotient = x / y  # деление
+floor_division = x // y  # целочисленное деление
+remainder = x % y  # остаток от деления
+exponentiation = x ** y  # возведение в степень
+
+print(sum_result)  # Выведет: 13
+print(difference)  # Выведет: 7
+print(product)  # Выведет: 30
+print(quotient)  # Выведет: 3.3333333333333335
+print(floor_division)  # Выведет: 3
+print(remainder)  # Выведет: 1
+print(exponentiation)  # Выведет: 1000
+  </pre>
+
+                <h3>Операторы сравнения:</h3>
+                <p>Операторы сравнения используются для сравнения двух значений. Результатом сравнения всегда будет
+                    логическое значение: <code>True</code> или <code>False</code>.</p>
+                <ul>
+                    <li><code>==</code> — равно</li>
+                    <li><code>!=</code> — не равно</li>
+                    <li><code>></code> — больше</li>
+                    <li><code><</code> — меньше</li>
+                    <li><code>>=</code> — больше или равно</li>
+                    <li><code><=</code> — меньше или равно</li>
+                </ul>
+
+                <p>Пример использования операторов сравнения:</p>
+                <pre>
+x = 10
+y = 5
+
+is_equal = x == y  # равно
+is_not_equal = x != y  # не равно
+is_greater = x > y  # больше
+is_less = x < y  # меньше
+is_greater_or_equal = x >= y  # больше или равно
+is_less_or_equal = x <= y  # меньше или равно
+
+print(is_equal)  # Выведет: False
+print(is_not_equal)  # Выведет: True
+print(is_greater)  # Выведет: True
+print(is_less)  # Выведет: False
+print(is_greater_or_equal)  # Выведет: True
+print(is_less_or_equal)  # Выведет: False
+  </pre>
+
+            </section>
+            <section id="operators">
+                <h2>6. Логические операторы (and, or, not)</h2>
+
+                <p>
+                    Логические операторы используются для выполнения логических операций с булевыми значениями (True или
+                    False).
+                </p>
+
+                <h3>Операторы:</h3>
+                <ul>
+                    <li><code>and</code> — логическое И. Возвращает <code>True</code>, если оба операнда истинны.</li>
+                    <li><code>or</code> — логическое ИЛИ. Возвращает <code>True</code>, если хотя бы один операнд
+                        истинен.</li>
+                    <li><code>not</code> — логическое НЕ. Инвертирует значение операнда: если операнд истинен,
+                        возвращает <code>False</code>, если ложен — возвращает <code>True</code>.</li>
+                </ul>
+
+                <h3>Примеры использования логических операторов:</h3>
+                <pre>
+x = True
+y = False
+
+# Оператор and
+result_and = x and y  # Истинно, если оба значения True
+
+# Оператор or
+result_or = x or y  # Истинно, если хотя бы одно значение True
+
+# Оператор not
+result_not_x = not x  # Инвертирует значение переменной x
+
+print(result_and)  # Выведет: False
+print(result_or)   # Выведет: True
+print(result_not_x)  # Выведет: False
+  </pre>
+
+                <h3>Использование логических операторов с числовыми значениями:</h3>
+                <p>В Python логические операторы могут быть использованы не только с булевыми значениями, но и с другими
+                    типами данных. В таких случаях, логические операторы будут проверять истинность значений:</p>
+                <ul>
+                    <li>Все ненулевые числа (и непустые строки/коллекции) считаются истинными.</li>
+                    <li>Число 0 и пустые строки/коллекции считаются ложными.</li>
+                </ul>
+
+                <p>Пример использования логических операторов с числами:</p>
+                <pre>
+a = 5
+b = 0
+
+# Проверка с использованием оператора and
+result_and_numbers = a and b  # Вернет значение второго операнда (0), так как b — ложное значение
+
+# Проверка с использованием оператора or
+result_or_numbers = a or b  # Вернет значение первого операнда (5), так как a — истинное значение
+
+print(result_and_numbers)  # Выведет: 0
+print(result_or_numbers)   # Выведет: 5
+  </pre>
+
+            </section>
+            <section id="conditions">
+                <h2>7. Работа с числами (целые, вещественные, округление)</h2>
+
+                <p>
+                    В Python есть два основных типа чисел: целые (integer) и вещественные (float). Кроме того, часто
+                    возникает необходимость в округлении вещественных чисел.
+                </p>
+
+                <h3>Целые числа (int):</h3>
+                <p>
+                    Целые числа в Python представляют собой числа без десятичной точки. Например:
+                </p>
+                <pre>
+a = 5
+b = -10
+c = 0
+  </pre>
+                <p>Целые числа могут быть как положительными, так и отрицательными, а также равными нулю.</p>
+
+                <h3>Вещественные числа (float):</h3>
+                <p>
+                    Вещественные числа (или числа с плавающей точкой) включают в себя числа с десятичной точкой.
+                    Например:
+                </p>
+                <pre>
+x = 3.14
+y = -0.5
+z = 2.0
+  </pre>
+                <p>Число с плавающей точкой может быть положительным, отрицательным или равно нулю.</p>
+
+                <h3>Округление чисел:</h3>
+                <p>
+                    Иногда необходимо округлить вещественное число до определённого количества знаков после запятой. В
+                    Python для этого можно использовать встроенную функцию <code>round()</code>.
+                </p>
+
+                <p>Синтаксис функции <code>round()</code>:</p>
+                <pre>
+round(number, ndigits)
+  </pre>
+                <ul>
+                    <li><code>number</code> — число, которое нужно округлить.</li>
+                    <li><code>ndigits</code> — количество знаков после запятой (необязательный аргумент, по умолчанию
+                        округляет до целого числа).</li>
+                </ul>
+                <p>Пример округления:</p>
+                <pre>
+# Округление до целого
+rounded_value = round(3.14159)  # Результат: 3
+
+# Округление до 2 знаков после запятой
+rounded_value_2 = round(3.14159, 2)  # Результат: 3.14
+
+# Округление отрицательного числа
+rounded_negative = round(-3.14159, 1)  # Результат: -3.1
+
+print(rounded_value)  # Выведет: 3
+print(rounded_value_2)  # Выведет: 3.14
+print(rounded_negative)  # Выведет: -3.1
+  </pre>
+
+                <h3>Операции с числами:</h3>
+                <p>Как и в других языках программирования, в Python можно выполнять арифметические операции с числами:
+                </p>
+                <ul>
+                    <li><code>+</code> — сложение</li>
+                    <li><code>-</code> — вычитание</li>
+                    <li><code>*</code> — умножение</li>
+                    <li><code>/</code> — деление</li>
+                    <li><code>//</code> — целочисленное деление</li>
+                    <li><code>%</code> — остаток от деления</li>
+                    <li><code>**</code> — возведение в степень</li>
+                </ul>
+
+                <p>Пример операций с числами:</p>
+                <pre>
+x = 7
+y = 3
+
+sum_result = x + y  # сложение
+difference = x - y  # вычитание
+product = x * y  # умножение
+quotient = x / y  # деление
+floor_division = x // y  # целочисленное деление
+remainder = x % y  # остаток от деления
+exponentiation = x ** y  # возведение в степень
+
+print(sum_result)  # Выведет: 10
+print(difference)  # Выведет: 4
+print(product)  # Выведет: 21
+print(quotient)  # Выведет: 2.3333333333333335
+print(floor_division)  # Выведет: 2
+print(remainder)  # Выведет: 1
+print(exponentiation)  # Выведет: 343
+  </pre>
+
+            </section>
+            <section id="loops">
+                <h2>8. Работа со строками (конкатенация, индексация, методы)</h2>
+
+                <p>
+                    В Python строки — это последовательности символов, и с ними можно выполнять различные операции.
+                    Рассмотрим основные операции: конкатенацию, индексацию и использование методов строк.
+                </p>
+
+                <h3>Конкатенация строк:</h3>
+                <p>
+                    Конкатенация — это процесс объединения строк. В Python для этого используется оператор
+                    <code>+</code>.
+                </p>
+                <pre>
+first_name = "John"
+last_name = "Doe"
+full_name = first_name + " " + last_name  # Объединение строк с пробелом между ними
+print(full_name)  # Выведет: John Doe
+  </pre>
+
+                <h3>Индексация строк:</h3>
+                <p>
+                    В Python строки поддерживают индексацию, что позволяет обращаться к отдельным символам строки.
+                    Индексация начинается с нуля, и для обращения к символам можно использовать как положительные, так и
+                    отрицательные индексы.
+                </p>
+
+                <p>Пример индексации:</p>
+                <pre>
+text = "Python"
+
+# Доступ к символам строки
+first_char = text[0]  # Первый символ
+last_char = text[-1]  # Последний символ
+
+print(first_char)  # Выведет: P
+print(last_char)  # Выведет: n
+  </pre>
+
+                <h3>Методы строк:</h3>
+                <p>
+                    В Python строки имеют множество встроенных методов для работы с ними. Вот несколько часто
+                    используемых методов:
+                </p>
+                <ul>
+                    <li><code>upper()</code> — преобразует строку в верхний регистр.</li>
+                    <li><code>lower()</code> — преобразует строку в нижний регистр.</li>
+                    <li><code>strip()</code> — удаляет пробелы в начале и в конце строки.</li>
+                    <li><code>replace(old, new)</code> — заменяет все вхождения подстроки <code>old</code> на подстроку
+                        <code>new</code>.</li>
+                    <li><code>split()</code> — разделяет строку на список по заданному разделителю (по умолчанию
+                        пробел).</li>
+                </ul>
+
+                <p>Примеры использования методов строк:</p>
+                <pre>
+text = "  hello, Python!  "
+
+# Преобразование в верхний регистр
+upper_text = text.upper()
+print(upper_text)  # Выведет: "  HELLO, PYTHON!  "
+
+# Преобразование в нижний регистр
+lower_text = text.lower()
+print(lower_text)  # Выведет: "  hello, python!  "
+
+# Удаление пробелов в начале и в конце строки
+strip_text = text.strip()
+print(strip_text)  # Выведет: "hello, Python!"
+
+# Замена части строки
+replaced_text = text.replace("Python", "World")
+print(replaced_text)  # Выведет: "  hello, World!  "
+
+# Разделение строки на части
+split_text = text.split()
+print(split_text)  # Выведет: ['hello,', 'Python!']
+  </pre>
+
+                <h3>Индексация и срезы:</h3>
+                <p>
+                    В Python можно использовать срезы для получения подстрок. Срезы позволяют извлекать части строки с
+                    помощью синтаксиса: <code>text[start:end]</code>, где <code>start</code> — это начальный индекс, а
+                    <code>end</code> — конечный индекс (не включая его).
+                </p>
+                <pre>
+text = "Python"
+
+# Срез строки (с 0-го по 3-й индекс)
+substring = text[0:3]
+print(substring)  # Выведет: "Pyt"
+
+# Срез с шагом 2
+step_slice = text[::2]
+print(step_slice)  # Выведет: "Pto"
+  </pre>
+
+            </section>
+            <section id="functions">
+                <h2>9. Условные конструкции (if, elif, else)</h2>
+
+                <p>
+                    Условные конструкции в Python используются для выполнения различных блоков кода в зависимости от
+                    выполнения определённых условий. Это позволяет создавать динамические программы, которые реагируют
+                    на различные ситуации.
+                </p>
+
+                <h3>Условный оператор <code>if</code>:</h3>
+                <p>
+                    Оператор <code>if</code> проверяет, истинно ли заданное условие. Если условие выполняется (его
+                    результат — <code>True</code>), выполняется код внутри блока <code>if</code>.
+                </p>
+                <pre>
+x = 10
+if x > 5:
+    print("x больше 5")
+  </pre>
+                <p>Этот код выведет <code>"x больше 5"</code>, так как условие <code>x > 5</code> выполняется.</p>
+
+                <h3>Оператор <code>elif</code> (else if):</h3>
+                <p>
+                    Оператор <code>elif</code> используется для проверки других условий, если первое условие не
+                    выполнено. Это сокращённая форма записи <code>else if</code>.
+                </p>
+                <pre>
+x = 10
+if x > 15:
+    print("x больше 15")
+elif x > 5:
+    print("x больше 5, но меньше или равно 15")
+  </pre>
+                <p>Этот код выведет <code>"x больше 5, но меньше или равно 15"</code>, так как первое условие не
+                    выполнено, но условие <code>x > 5</code> выполняется.</p>
+
+                <h3>Оператор <code>else</code>:</h3>
+                <p>
+                    Оператор <code>else</code> используется для выполнения кода, если ни одно из предыдущих условий не
+                    выполнено.
+                </p>
+                <pre>
+x = 3
+if x > 5:
+    print("x больше 5")
+elif x == 5:
+    print("x равно 5")
+else:
+    print("x меньше 5")
+  </pre>
+                <p>Этот код выведет <code>"x меньше 5"</code>, так как ни одно из условий <code>x > 5</code> или
+                    <code>x == 5</code> не выполнено.</p>
+
+                <h3>Комбинированные условия:</h3>
+                <p>
+                    Можно комбинировать несколько условий с помощью логических операторов <code>and</code> и
+                    <code>or</code>:
+                </p>
+                <pre>
+x = 10
+y = 5
+if x > 5 and y < 10:
+    print("x больше 5, и y меньше 10")
+  
+if x > 5 or y > 10:
+    print("x больше 5 или y больше 10")
+  </pre>
+                <p>Этот код проверяет несколько условий и выводит результат, если хотя бы одно из них выполняется. В
+                    данном случае, оба условия выполняются, и будет выведено:</p>
+                <p><code>"x больше 5, и y меньше 10"</code></p>
+                <p><code>"x больше 5 или y больше 10"</code></p>
+
+            </section>
+            <section id="errors">
+                <h2>10. Циклы (for, while)</h2>
+
+                <p>
+                    Циклы в Python используются для многократного выполнения блока кода. Python поддерживает два
+                    основных типа циклов: <code>for</code> и <code>while</code>.
+                </p>
+
+                <h3>Цикл <code>for</code>:</h3>
+                <p>
+                    Цикл <code>for</code> используется для итерации по последовательности (например, по списку, строке,
+                    диапазону). Он выполняет блок кода для каждого элемента в последовательности.
+                </p>
+                <pre>
+# Пример с диапазоном чисел
+for i in range(5):  # Итерация от 0 до 4
+    print(i)
+  </pre>
+                <p>Этот код выведет числа от 0 до 4:</p>
+                <pre>
+0
+1
+2
+3
+4
+  </pre>
+
+                <p>
+                    Можно также итерировать по элементам списка или строки:
+                </p>
+                <pre>
+fruits = ["apple", "banana", "cherry"]
+for fruit in fruits:
+    print(fruit)
+  </pre>
+                <p>Этот код выведет все фрукты из списка:</p>
+                <pre>
+apple
+banana
+cherry
+  </pre>
+
+                <h3>Цикл <code>while</code>:</h3>
+                <p>
+                    Цикл <code>while</code> продолжает выполнять блок кода, пока условие истинно. Когда условие
+                    становится ложным, выполнение цикла прекращается.
+                </p>
+                <pre>
+x = 0
+while x < 5:
+    print(x)
+    x += 1  # Увеличиваем значение x на 1
+  </pre>
+                <p>Этот код выведет числа от 0 до 4:</p>
+                <pre>
+0
+1
+2
+3
+4
+  </pre>
+
+                <h3>Использование оператора <code>break</code>:</h3>
+                <p>
+                    Оператор <code>break</code> используется для немедленного выхода из цикла, независимо от того,
+                    выполнилось ли условие.
+                </p>
+                <pre>
+for i in range(10):
+    if i == 5:
+        break  # Выход из цикла, когда i достигает 5
+    print(i)
+  </pre>
+                <p>Этот код выведет:</p>
+                <pre>
+0
+1
+2
+3
+4
+  </pre>
+                <p>Цикл завершится, как только <code>i</code> станет равным 5.</p>
+
+                <h3>Использование оператора <code>continue</code>:</h3>
+                <p>
+                    Оператор <code>continue</code> пропускает текущую итерацию цикла и переходит к следующей.
+                </p>
+                <pre>
+for i in range(5):
+    if i == 3:
+        continue  # Пропускаем печать числа 3
+    print(i)
+  </pre>
+                <p>Этот код выведет:</p>
+                <pre>
+0
+1
+2
+4
+  </pre>
+                <p>Число 3 будет пропущено, так как на этой итерации сработал оператор <code>continue</code>.</p>
+
+            </section>
+
+
+        </main>
+    </div>
+
+</body>
+
+</html>

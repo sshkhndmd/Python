@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>DuoPython</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.25.1/full/pyodide.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="logo">🧩 GamePython — Курс</div>
+  
+  <div class="stats">
+    <span id="lives"></span>
+    <span id="points"></span>
+  </div>
+  <nav>
+    <a href="home.html">🏠 Главная</a>
+    <a href="theory.html">📘 Справочник</a>
+
+  </nav>
+</header>
+
+<div class="progress">
+  <div id="progress-bar"></div>
+</div>
+
+<div class="container">
+  <aside>
+    <ul id="levels"></ul>
+  </aside>
+
+  <main>
+    <h2 id="lesson-title"></h2>
+    <div id="lesson-theory"></div>
+
+    <div id="drag-area"></div>
+
+    <textarea id="editor" placeholder="Напиши код здесь..."></textarea>
+    <button id="exec">▶ Выполнить</button>
+    <button id="check">✅ Проверить</button>
+
+    <pre id="output"></pre>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

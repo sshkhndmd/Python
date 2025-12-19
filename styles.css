@@ -1,0 +1,284 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: linear-gradient(120deg,#020617,#0f172a);
+  color: #e5e7eb;
+}
+
+header {
+  padding: 15px 25px;
+  display: flex;
+  justify-content: space-between;
+  background: #020617;
+}
+
+header nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 8px 14px;
+  border-radius: 10px;
+
+  background: #020617;
+  border: 1px solid #1e293b;
+
+  color: #38bdf8;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+
+  transition: all 0.25s ease;
+}
+
+header nav a:visited {
+  color: #38bdf8;
+}
+
+header nav a:hover {
+  background: #38bdf8;
+  color: #020617;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.25);
+}
+
+header nav a:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+.logo { font-size: 22px; font-weight: bold; }
+
+.progress {
+  height: 6px;
+  background: #1e293b;
+}
+#progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #38bdf8;
+  transition: 0.4s;
+}
+
+.container {
+  display: flex;
+  min-height: calc(100vh - 90px);
+}
+
+aside {
+  width: 260px;
+  padding: 15px;
+  background: #020617;
+  display: flex;
+  flex-direction: column;
+}
+
+aside li {
+  padding: 10px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  border: 1px solid #1e293b;
+  cursor: pointer;
+}
+aside li.locked { opacity: .4; cursor: not-allowed; }
+aside li.active { background: #38bdf8; color: #020617; }
+
+aside ul {
+  overflow-y: auto;
+  flex: 1;
+}
+main {
+  flex: 1;
+  padding: 25px;
+  overflow-y: auto;
+  min-height: 100%;
+}
+
+.theory {
+  background: #020617;
+  border: 1px solid #1e293b;
+  padding: 20px;
+  border-radius: 12px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+textarea {
+  width: 100%;
+  height: 130px;
+  background: #020617;
+  color: #e5e7eb;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+button {
+  margin-top: 10px;
+  padding: 10px 18px;
+  background: #38bdf8;
+  color: #020617;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.block {
+  display: inline-block;
+  padding: 8px 12px;
+  background: #1e293b;
+  border-radius: 8px;
+  margin: 5px;
+  cursor: grab;
+}
+
+.dropzone {
+  min-height: 45px;
+  border: 2px dashed #38bdf8;
+  border-radius: 10px;
+  padding: 8px;
+  margin-bottom: 10px;
+}
+
+
+body.home {
+  background: linear-gradient(120deg,#020617,#0f172a);
+}
+
+.home-header {
+  padding: 20px 30px;
+}
+
+.hero {
+  text-align: center;
+  padding: 80px 20px 60px;
+}
+
+.hero h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: #38bdf8;
+}
+
+.hero p {
+  font-size: 18px;
+  opacity: 0.9;
+  max-width: 600px;
+  margin: 0 auto 30px;
+}
+
+.actions button {
+  margin: 8px;
+  padding: 14px 26px;
+  font-size: 16px;
+}
+
+.actions .secondary {
+  background: transparent;
+  border: 2px solid #38bdf8;
+  color: #38bdf8;
+}
+
+.features {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 40px 20px 60px;
+  flex-wrap: wrap;
+}
+
+.feature {
+  background: #020617;
+  border: 1px solid #1e293b;
+  border-radius: 14px;
+  padding: 20px;
+  width: 260px;
+}
+
+.feature h3 {
+  margin-bottom: 10px;
+  color: #7dd3fc;
+}
+
+.home-footer {
+  text-align: center;
+  padding: 20px;
+  opacity: 0.6;
+}
+
+
+body.theory-page {
+  background: linear-gradient(120deg,#020617,#0f172a);
+}
+
+.theory-header {
+  padding: 15px 25px;
+  display: flex;
+  justify-content: space-between;
+  background: #020617;
+}
+
+.theory-header nav a {
+  margin-left: 15px;
+  color: #38bdf8;
+  text-decoration: none;
+}
+
+.theory-layout {
+  display: flex;
+  height: calc(100vh - 60px);
+}
+
+.theory-nav {
+  width: 260px;
+  background: #020617;
+  padding: 20px;
+  border-right: 1px solid #1e293b;
+}
+
+.theory-nav ul {
+  list-style: none;
+  padding: 0;
+}
+
+.theory-nav li {
+  margin-bottom: 8px;
+}
+
+.theory-nav a {
+  color: #e5e7eb;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.theory-content {
+  flex: 1;
+  padding: 30px;
+  overflow-y: auto;
+}
+
+.theory-content section {
+  margin-bottom: 40px;
+}
+
+.theory-content h2 {
+  color: #7dd3fc;
+}
+
+.theory-content pre {
+  background: #020617;
+  border: 1px solid #1e293b;
+  padding: 12px;
+  border-radius: 10px;
+}
+button {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(56,189,248,0.35);
+}
